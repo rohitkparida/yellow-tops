@@ -178,6 +178,7 @@
         <button aria-pressed="true">All</button>
         <button data-ref="Pista" aria-pressed="false"><img alt="">Pista</button>
         <button data-ref="Simone" aria-pressed="false"><img alt="">Simone</button>
+        <button data-ref="Iris" aria-pressed="false"><img alt="">Iris</button>
         <button data-ref="Haldi" aria-pressed="false">Haldi</button>
       </div>
       <select aria-label="Filter by colour" id="colour">
@@ -977,6 +978,18 @@
       }
     ];
 
+    const iris = [
+      {
+              "brand": "Nef’s Finds",
+              "name": "Iris Emerald Satin Bralette",
+              "url": "https://nefsfinds.com/products/iris-top",
+              "img": "https://cdn.shopify.com/s/files/1/0622/2679/2677/files/38_5574236a-39a8-43b2-9c9b-ca40c6469bb5.png?v=1792144816&width=900",
+              "price": "₹1,250",
+              "note": "Emerald original: satin sweetheart, lace trim, wide straps, lace-up back.",
+              "group": "Reference"
+      }
+    ];
+
     const haldi = [
       {
               "brand": "Swtantra",
@@ -1159,6 +1172,7 @@
                       "https://princesspolly.co.uk/products/stellah-top-yellow"
                 ]
           ],
+          "Iris": [],
           "Haldi": []
     };
 
@@ -1167,19 +1181,21 @@
     const buttons = document.querySelectorAll('nav .controls button');
     const count = document.querySelector('#count');
 
-    for (const [ref, products] of Object.entries({ Pista: pista, Simone: simone, Haldi: haldi })) {
+    for (const [ref, products] of Object.entries({ Pista: pista, Simone: simone, Iris: iris, Haldi: haldi })) {
       const section = document.createElement('section');
       section.className = 'reference';
       section.dataset.ref = ref;
       section.id = ref.toLowerCase();
       const title = document.createElement('h2');
-      title.textContent = ref === 'Pista' ? 'Nef’s Pista' : ref === 'Simone' ? 'Miss Mosa Simone' : 'Haldi';
+      title.textContent = ref === 'Pista' ? 'Nef’s Pista' : ref === 'Simone' ? 'Miss Mosa Simone' : ref === 'Iris' ? 'Nef’s Iris' : 'Haldi';
       const hint = document.createElement('p');
       hint.textContent = ref === 'Pista'
         ? 'Gathered bust · sheer floral waist · sequin detail'
         : ref === 'Simone'
           ? 'Draped cups · fine straps · pointed corset hem'
-          : 'Inspired by both · festive yellow';
+          : ref === 'Iris'
+            ? 'Satin sweetheart · lace trim · lace-up back'
+            : 'Inspired by all · festive yellow';
       const grid = document.createElement('div');
       grid.className = 'grid';
       section.append(title, hint, grid);
