@@ -121,7 +121,9 @@
     [data-slow] .photo::before {
       content: attr(data-slow-label);
       position: absolute;
-      top: 9px;
+      bottom: 9px;
+      max-width: calc(100% - 18px);
+      text-align: center;
       right: 9px;
       z-index: 1;
       padding: 4px 9px;
@@ -138,6 +140,7 @@
       font-size: 13px;
     }
     .tag::after { content: "/"; margin-left: 7px; color: #abab9e; }
+    .tag:empty { display: none; }
     .price { margin-left: auto; color: var(--ink); font-weight: 600; font-size: 14px; }
     h3 { font: 600 16px/1.3 "Segoe UI", Arial, sans-serif; letter-spacing: -.01em; }
     h3::after { content: " ↗"; font-size: 13px; color: var(--muted); }
@@ -182,11 +185,11 @@
         <option>More colours</option>
       </select>
       <label><input type="checkbox" id="sold">Show sold out</label>
-      <label><input type="checkbox" id="foreign">Show foreign / $£</label>
+      <label><input type="checkbox" id="foreign">Show overseas</label>
       <span id="count" role="status"></span>
     </nav>
     <div id="gallery"></div>
-    <footer>Photos load from the shops and need an internet connection. Prices and stock can change. Confirm your size and delivery at the shop. International delivery to India is unverified.</footer>
+    <footer>Prices and stock change. Confirm size and delivery at the shop.</footer>
   </main>
   <template id="card">
     <a target="_blank" rel="noopener noreferrer">
@@ -210,7 +213,7 @@
         "url": "https://nefsfinds.com/products/pista-top",
         "img": "https://nefsfinds.com/cdn/shop/files/48_e827dd3f-ed38-4175-920d-94669cc45851_720x.webp?v=1788965711",
         "price": "₹1,360",
-        "note": "The mint original. Gathered bust, sheer floral sequins and a criss-cross tie back.",
+        "note": "Mint original: gathered bust, sheer floral sequins, criss-cross tie back.",
         "group": "Reference"
       },
       {
@@ -219,7 +222,7 @@
         "url": "https://www.beginningboutique.com/products/isabella-yellow-sequin-strapless-top",
         "img": "https://www.beginningboutique.com/cdn/shop/files/IsabellaYellowSequinStraplessTop-205_1.jpg?v=1788914523&width=1000",
         "price": "US$69.99",
-        "note": "Closest to Pista. Sheer floral sequins, removable straps and lined cups. The front splits at the hem and the side zips up. Limited US stock.",
+        "note": "Closest to Pista. Sheer floral sequins, removable straps, split hem. Limited US stock.",
         "group": "Yellow"
       },
       {
@@ -228,7 +231,7 @@
         "url": "https://tirumaladesigners.in/products/sunehri-bloom-corset-blouse",
         "img": "https://tirumaladesigners.in/cdn/shop/files/1_b1dd0a31-700b-4e9e-b395-f52122c534e7_1080x.png?v=1778921595",
         "price": "₹4,895",
-        "note": "Bright yellow, sheer net waist, embroidered cups and a lace-up back. More structured. Listed in stock without a size selector.",
+        "note": "Bright yellow, sheer net waist, embroidered cups, lace-up back. More structured.",
         "group": "Yellow"
       },
       {
@@ -237,7 +240,7 @@
         "url": "https://liyokki.com/products/yellow-lacey-corset-with-straps",
         "img": "https://liyokki.com/cdn/shop/files/971D1A4F-A7EE-4045-BDFB-B990F6014159.jpg?v=1710321127&width=1946",
         "price": "₹1,299",
-        "note": "Golden floral lace and a lace-up back. The only listed size is 32″ bust and 27″ waist. The form also asks for measurements.",
+        "note": "Golden floral lace, lace-up back. Only size 32″ bust / 27″ waist; asks for measurements.",
         "group": "Yellow"
       },
       {
@@ -247,7 +250,7 @@
         "url": "https://www.shopcider.com/goods/lace-halter-neckline-floral-beaded-knotted-cami-top-114694646",
         "img": "https://img1.shopcider.com/product/1753673667000-aithrd.jpg",
         "price": "₹443.80",
-        "note": "A close match for the gathered neckline. Beaded halter ties and a more opaque body. All displayed sizes appeared unavailable.",
+        "note": "Gathered neckline, beaded halter ties, more opaque. Sizes looked unavailable.",
         "group": "Yellow"
       },
       {
@@ -256,7 +259,7 @@
         "url": "https://www.sunifty.com/products/lolita-criss-cross-ruffle-trim-lace-up-strapless-bandeau-tops",
         "img": "https://www.sunifty.com/cdn/shop/files/stunningsequinstraplesstop.jpg?v=1746976213&width=600",
         "price": "US$19.99",
-        "note": "Similar floral sequins and a sheer waist. Strapless. The shop uses photos similar to Isabella’s. Quality and delivery unverified.",
+        "note": "Floral sequins, sheer waist, strapless. Reuses Isabella-like photos; quality unverified.",
         "group": "Yellow"
       },
       {
@@ -265,7 +268,7 @@
         "url": "https://www.tillys.com/product/edikted-eira-sheer-lace-tank-top/53836460001.html",
         "img": "https://images.urbndata.com/is/image/UrbanOutfitters/101847234_072_m",
         "price": "Check shop",
-        "note": "Yellow floral lace with a lined bust and thin straps. US listing. Stock unverified.",
+        "note": "Yellow floral lace, lined bust, thin straps. US; stock unverified.",
         "group": "Yellow"
       },
       {
@@ -274,7 +277,7 @@
         "url": "https://www.asos.com/us/asos-design/asos-design-ruched-bust-halter-top-skirt-set-in-yellow-lace/grp/207146618",
         "img": "https://www.asossamplesale.com/cdn/shop/files/asos-design-co-ord-ruched-bust-halter-top-in-yellow-lace-5052490.jpg?v=1775660316",
         "price": "Check shop",
-        "note": "Gathered bust with a halter neck. Shown with a matching skirt. US listing. Stock unverified.",
+        "note": "Gathered halter bust. Sold with a skirt. US; stock unverified.",
         "group": "Yellow"
       },
       {
@@ -283,7 +286,7 @@
         "url": "https://srstore.in/products/lace-trim-ruched-mesh-corset-cami-top",
         "img": "https://srstore.in/cdn/shop/files/Lace-Trim-Ruched-Mesh-Corset-Cami-Top-2-SR-Store_2000x.jpg?v=1797703780",
         "price": "₹1,690",
-        "note": "Pale yellow with thin straps, lace edging and horizontal gathers. More coverage at the waist. ₹1,352 prepaid.",
+        "note": "Pale yellow, lace edging, horizontal gathers, fuller waist. ₹1,352 prepaid.",
         "group": "Yellow"
       },
       {
@@ -292,7 +295,7 @@
         "url": "https://ghanda.com/product/tori-cami-top_whipped-butter_25082?s=womens",
         "img": "https://cdn.shopify.com/s/files/1/0556/9232/9143/files/16bd44771dfd82b7eae38419aae204d0.jpg?v=1747712476",
         "price": "A$13",
-        "note": "Cropped lace cami with a frilled edge and slim straps. Australian listing.",
+        "note": "Cropped lace cami, frilled edge, slim straps. Australia.",
         "group": "Yellow"
       },
       {
@@ -301,7 +304,7 @@
         "url": "https://www.yesstyle.com/en/sosana-plain-lace-see-through-cami-top-low-waist-mini-pencil-skirt/info.html/pid.1134072126",
         "img": "https://d1flfk77wl2xk4.cloudfront.net/Assets/28/378/XXL_p0217337828.jpg",
         "price": "Check shop",
-        "note": "Sheer lace with thin straps. Check the colour and select the cami from the separates.",
+        "note": "Sheer lace, thin straps. Check colour; pick the cami from the separates.",
         "group": "Yellow"
       },
       {
@@ -310,7 +313,7 @@
         "url": "https://littleboxindia.com/collections/tops/products/lace-halter-sheer-fitted-top-in-lemon-yellow",
         "img": "https://littleboxindia.com/cdn/shop/files/Lace_Halter_Sheer_Fitted_Top_in_Lemon_Yellow_1512x.jpg?v=1783495076&quality=70",
         "price": "₹469",
-        "note": "Sheer floral lace with a wide halter strap. The photo leans lime. XS, S and M were marked out of stock.",
+        "note": "Sheer floral lace, wide halter. Leans lime. XS–M out.",
         "group": "Yellow"
       },
       {
@@ -319,7 +322,7 @@
         "url": "https://srstore.in/collections/color-yellow/products/mesh-lace-tie-back-tube-top?variant=45455952937039",
         "img": "https://srstore.in/cdn/shop/files/Valencia-Mesh-Lace-Tie-Back-Solid-Tube-Top-9-SR-Store_2000x.jpg?v=1797700721",
         "price": "₹2,030",
-        "note": "Pale yellow lace and a tie back. Strapless with a different neckline. ₹1,624 prepaid.",
+        "note": "Pale yellow lace, tie back, strapless. ₹1,624 prepaid.",
         "group": "Yellow"
       },
       {
@@ -328,7 +331,7 @@
         "url": "https://srstore.in/collections/shirts/products/midnight-muse-lace-halter-top",
         "img": "https://srstore.in/cdn/shop/files/Midnight-Muse-Lace-Halter-Top-4-SR-Store_2000x.jpg?v=1797705690",
         "price": "₹1,860",
-        "note": "Sheer floral lace and a halter cut. Select yellow on the product page. ₹1,488 prepaid.",
+        "note": "Sheer floral lace halter. Pick yellow on the page. ₹1,488 prepaid.",
         "group": "Yellow"
       },
       {
@@ -337,7 +340,7 @@
         "url": "https://veeraproducts.in/products/patchwork-embroidery-corset-ethnic-top",
         "img": "https://veeraproducts.in/cdn/shop/files/YellowBack.png?v=1784632670&width=832",
         "price": "₹2,449",
-        "note": "Yellow option shown from the back. A heavier, opaque alternative with multicolour embroidery.",
+        "note": "Heavier, opaque, multicolour embroidery. Photo shows the back.",
         "group": "Yellow"
       },
       {
@@ -346,7 +349,7 @@
         "url": "https://www.heychic.com.au/products/jai-yellow-pink-cami-top",
         "img": "https://www.heychic.com.au/cdn/shop/files/HCT0434-1_7.jpg?v=1789137449",
         "price": "A$75",
-        "note": "Sequins, floral straps and an adjustable back. The yellow fades into pink and the fit is looser.",
+        "note": "Sequins, floral straps. Yellow fades to pink; looser fit.",
         "group": "Yellow"
       },
       {
@@ -355,7 +358,7 @@
         "price": "₹649",
         "url": "https://brinns.in/products/brinns-embellished-shoulder-straps-crop-top",
         "img": "https://brinns.in/cdn/shop/files/4_23.jpg?v=1715066843",
-        "note": "A deeper mustard with dense sparkle and slim straps. Shorter and opaque. Check the mustard variant.",
+        "note": "Deep mustard, dense sparkle, slim straps. Shorter, opaque.",
         "group": "Yellow"
       },
       {
@@ -365,7 +368,7 @@
         "url": "https://nefsfinds.com/products/tara-top",
         "img": "https://nefsfinds.com/cdn/shop/files/42_1e1840b3-7805-4565-ad2a-e12663554004_1512x.png?v=1788950308",
         "price": "₹1,010",
-        "note": "Gold sequins, a deep V and a pointed hem. Cross ties at the back. Sold out when checked.",
+        "note": "Gold sequins, deep V, pointed hem, cross-tie back.",
         "group": "More colours"
       },
       {
@@ -374,7 +377,7 @@
         "url": "https://nefsfinds.com/products/ibiza-top",
         "img": "https://nefsfinds.com/cdn/shop/files/107_1473f4d3-7476-4852-b7bf-92ec29921d66_720x.png?v=1749819151",
         "price": "₹1,310",
-        "note": "Blue floral sequins, slim straps, a sheer waist and a scalloped hem. The neckline is a deeper V.",
+        "note": "Blue floral sequins, sheer waist, scalloped hem, deeper V.",
         "group": "More colours"
       },
       {
@@ -383,7 +386,7 @@
         "url": "https://nefsfinds.com/collections/tops/products/candy-top",
         "img": "https://nefsfinds.com/cdn/shop/files/223_720x.png?v=1795713064",
         "price": "₹1,310",
-        "note": "Pink with a similar sheer floral panel and a V-neck. An alternative if you want the same label.",
+        "note": "Pink, same sheer floral panel, V-neck. Same label.",
         "group": "More colours"
       },
       {
@@ -392,17 +395,17 @@
         "url": "https://cyenora.com/products/womens-pearl-butter-yellow-floral-corset-party-top-cyenora",
         "img": "https://cdn.shopify.com/s/files/1/0969/0660/9004/files/WhatsAppImage2026-07-27at12.21.15AM.jpg?v=1785404659&width=900",
         "price": "₹799",
-        "note": "Sheer butter-yellow mesh with 3D floral appliqué across the bust, pearl beads, boning and spaghetti straps. Flowers instead of sequins, and no tie back. Free size, in stock. Opened in Chrome.",
+        "note": "Sheer butter mesh, 3D floral appliqué, pearls, boning. Flowers not sequins; no tie back. Free size.",
         "group": "Yellow"
       },
       {
         "brand": "Lipsy · Next India",
         "name": "Butter Yellow Embroidery Corset",
-        "foreign": true,
+        "slowDelivery": "6 working days from UK",
         "url": "https://www.nextdirect.com/in/en/style/su826500/w96146",
         "img": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/W96146s.jpg?im=Resize,width=750",
         "price": "₹2,557",
-        "note": "Butter-yellow corset with floral embroidery and thin straps. Embroidery instead of sequins. Marked down from ₹6,911. UK 6–20 listed. Opened in Chrome.",
+        "note": "Butter corset, floral embroidery, thin straps. Was ₹6,911. UK 6–20. ₹500 shipping, KYC, possible customs.",
         "group": "Yellow"
       },
       {
@@ -411,18 +414,18 @@
         "url": "https://www.asos.com/miss-selfridge/miss-selfridge-lace-picot-floral-mesh-corset-top-in-yellow/prd/208555603",
         "img": "https://www.secretsales.com/cdn-cgi/image/width=550,height=688,fit=contain,format=auto/https://secretsales-product-images.s3.eu-west-1.amazonaws.com/2026-06-24/019efa0a-bdc2-76ff-b9f9-7145b3540f84.jpg",
         "price": "£26.09",
-        "note": "Yellow floral mesh corset with picot lace edging. Sheer floral like Pista, without the sequins. Sizes S–L; XS sold out. Opened in Chrome.",
+        "note": "Yellow floral mesh, picot lace edge. Sheer floral, no sequins. S–L.",
         "group": "Yellow"
       },
       {
         "brand": "Lulu & Sky",
         "name": "Sheer Yellow Floral Appliqué Corset",
-        "foreign": true,
+        "slowDelivery": "12–17 days",
         "soldOut": true,
         "url": "https://www.luluandsky.com/sheer-yellow-floral-embroidered-applique-corset.html",
         "img": "https://d1it09c4puycyh.cloudfront.net/catalog/product/6/0/60706-YELLOW_1.jpg",
         "price": "₹1,019",
-        "note": "White boned corset under sheer mesh scattered with yellow 3D flowers. Has sheer long sleeves. Sold out when checked.",
+        "note": "White corset under sheer mesh with yellow 3D flowers. Sheer long sleeves.",
         "group": "Yellow"
       },
       {
@@ -432,16 +435,16 @@
         "url": "https://us.princesspolly.com/products/diena-sequin-corset-top-yellow",
         "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-guste-us2_6d03a7af-8b3e-4cfb-a6dc-bebdefb64abc.jpg?v=1769469695&width=900",
         "price": "US$14",
-        "note": "Pale-yellow sequin corset with boning and a hook front. Pista’s sequins without the florals. Strapless and longline, with a low back. Every size sold out when checked.",
+        "note": "Pale-yellow sequin corset, hook front. Strapless, longline; no florals.",
         "group": "Yellow"
       },
       {
               "brand": "Oh Polly",
               "name": "Zaina Embellished Lace Bralette in Butter",
               "url": "https://www.ohpolly.com/products/zaina-embellished-lace-bralette-top-in-butter",
-              "img": "https://www.ohpolly.com/cdn/shop/files/1_1a0b6f06-3c2d-488f-9b1f-4a03a1b8b1e3.jpg?v=1774608000&width=1200",
+              "img": "https://www.ohpolly.com/cdn/shop/files/oh-polly-zaina-embellished-lace-bralette-top-in-butter_16511ZainaBUTRYellow_1.jpg?v=1797002332&width=750",
               "price": "£60.50",
-              "note": "Butter yellow, embellished sequin lace, thin straps, cropped. All-over bralette: no sheer mesh body under a ruched satin bust, no tie-down back. In stock XS–XL when checked. Foreign store.",
+              "note": "Butter sequin lace bralette, thin straps. No sheer body or tie back. XS–XL.",
               "group": "Yellow"
       },
       {
@@ -451,7 +454,7 @@
               "slowDelivery": "10–15 working days",
               "img": "https://cdn.shopify.com/s/files/1/0685/9309/0856/files/cnm3224_butteryellow_xl_3.webp?v=1781003481",
               "price": "₹4,500",
-              "note": "Butter yellow, ruched bust, strappy cami. Chiffon, not sheer mesh; no floral sequins or criss-cross tie back stated. Catalog showed XS–XL available.",
+              "note": "Butter chiffon cami, ruched bust. No mesh, sequins or tie back. XS–XL.",
               "group": "Yellow"
       },
       {
@@ -461,25 +464,27 @@
               "slowDelivery": "10–15 working days",
               "img": "https://cdn.shopify.com/s/files/1/0685/9309/0856/files/Edikted_Lookbook_06_16_2025246137.webp?v=1751621493",
               "price": "₹3,500",
-              "note": "Yellow Buttercup mesh with floral motif and adjustable straps. Floral is print/cutout, not sequin embroidery; V-neck cutout, not ruched satin bust. Catalog showed XS–XL available.",
+              "note": "Yellow floral mesh, adjustable straps. Printed not sequinned; V cutout. XS–XL.",
               "group": "Yellow"
       },
       {
               "brand": "Uncut-Trends",
               "name": "Stellah Top Yellow",
               "url": "https://www.uncut-trends.com/products/princess-stellah-top-yellow",
-              "img": "https://www.uncut-trends.com/cdn/shop/files/stellahtopyellow1.webp?v=1774608000&width=1200",
+              "slowDelivery": "10–17 days",
+              "img": "https://www.uncut-trends.com/cdn/shop/files/0-modelinfo-summer-us2_0d04f5c7-9bb9-46fa-8a04-5664c1c212b0.jpg?crop=center&height=1200&v=1775666051&width=1200",
               "price": "₹1,499",
-              "note": "Pale lemon-yellow lace corset, thin straps. Opaque lace: no sheer mesh body, sequins, ruched satin bust or tie back. In stock when checked.",
+              "note": "Pale lemon opaque lace corset, thin straps. No mesh or sequins.",
               "group": "Yellow"
       },
       {
               "brand": "Next India",
               "name": "Butter Yellow Lace Trim Satin Cami",
               "url": "https://www.nextdirect.com/in/en/style/sv385874/v06310",
+              "slowDelivery": "6 working days from UK",
               "img": "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/V06310s.jpg?im=Resize,width=750",
               "price": "₹2,500",
-              "note": "Butter yellow satin, lace trim, thin straps. Plain cami: no sheer mesh/floral sequins, ruched sweetheart bust or criss-cross back; longer length. In stock when checked.",
+              "note": "Butter satin cami, lace trim. Plain, longer, no tie back.",
               "group": "Yellow"
       },
       {
@@ -488,7 +493,7 @@
               "url": "https://www.asos.com/asos-design/asos-design-satin-lace-trim-tie-cami-top-in-butter-yellow/prd/209988355",
               "img": "https://images.asos-media.com/products/asos-design-satin-lace-trim-tie-cami-top-in-butter-yellow/209988355-1-butteryellow?$n_640w$&wid=513&fit=constrain",
               "price": "£20",
-              "note": "Butter yellow satin with lace trim, tie detail, thin straps. No sheer mesh/floral sequins or ruched bust; tie is at front. In stock when checked. Foreign store.",
+              "note": "Butter satin, lace trim, front tie, thin straps. No mesh or sequins.",
               "group": "Yellow"
       },
       {
@@ -497,16 +502,16 @@
               "url": "https://www.zara.com/in/en/lace-button-up-top-p05584804.html",
               "img": "https://static.zara.net/assets/public/e0d1/d86f/a2e949feb5cf/25d5a121d818/05584804306-p/05584804306-p.jpg?ts=1783689794813&w=560",
               "price": "₹1,950",
-              "note": "Weak/borderline: light-yellow semi-sheer floral lace. Short sleeves and button-up jacket silhouette; no straps, ruched bust, sequins or tie back. In stock when checked.",
+              "note": "Weak: light-yellow sheer floral lace, sleeved button-up. No straps or sequins.",
               "group": "Yellow"
       },
       {
               "brand": "Old Marigold",
               "name": "Hania Yellow Sequinned Corset",
               "url": "https://www.oldmarigold.com/products/hania-yellow-sequinned-corset",
-              "img": "https://www.oldmarigold.com/cdn/shop/files/hania_yellow_sequinned_corset.jpg?v=1774608000&width=1200",
+              "img": "https://www.oldmarigold.com/cdn/shop/files/73.png?v=1756143798&width=800",
               "price": "₹8,999",
-              "note": "Borderline gold-leaning yellow sequinned embroidery, marked down from ₹10,500. Long ethnic corset, strapless; no sheer mesh body, thin straps or tie back. In stock when checked.",
+              "note": "Borderline gold sequin embroidery, long strapless corset. Was ₹10,500.",
               "group": "Yellow"
       },
       {
@@ -516,7 +521,7 @@
               "slowDelivery": "10–15 working days",
               "img": "https://cdn.shopify.com/s/files/1/0685/9309/0856/files/Edikted_Lookbook_04_30_20240586copy2_f8c445d0-d4c0-4103-ba53-c63d10982186.webp?v=1736422839",
               "price": "₹4,900",
-              "note": "Butter yellow satin-effect, lace trim, adjustable straps, tie back. No sheer mesh/floral sequins or ruched sweetheart bust. Catalog showed XS–XL in Yellow Buttercup; photo colourway not confirmed.",
+              "note": "Butter satin, lace trim, tie back. No mesh or sequins. Photo colour unconfirmed. XS–XL.",
               "group": "Yellow"
       },
       {
@@ -526,7 +531,7 @@
               "slowDelivery": "10–15 working days",
               "img": "https://images.urbndata.com/is/image/UrbanOutfitters/112889118_079_m",
               "price": "₹6,500",
-              "note": "Yellow lace corset, ruched straps, lace-up back. Opaque boned corset with wide straps and scoop neck, not sheer sequin mesh. Catalog showed XS–XL in Yellow; photo is the Edikted version of this style.",
+              "note": "Opaque yellow lace corset, wide ruched straps, lace-up back. Photo is Edikted’s. XS–XL.",
               "group": "Yellow"
       },
       {
@@ -534,9 +539,9 @@
               "name": "Pearled Top, Soft Yellow",
               "soldOut": true,
               "url": "https://www.savana.com/details/pearled-top-1867452",
-              "img": "https://img.savana.com/1867452/1867452_1.jpg?w=96",
+              "img": "https://img101.mfrcdn.com/goods-pic/92cf89dbdc5146a4b42baf694c57f177_w1440_q90.webp",
               "price": "₹395",
-              "note": "Sold out (Notify Me) when checked, marked down from ₹790. Soft yellow pearls, cropped; but long-sleeve/strapless knit, no sheer mesh, floral sequins, lace or ruched bust.",
+              "note": "Soft yellow pearl knit, cropped. Was ₹790. No mesh or lace.",
               "group": "Yellow"
       },
       {
@@ -544,9 +549,9 @@
               "name": "Yellow Ruched Lace Top",
               "soldOut": true,
               "url": "https://newme.asia/product/yellow-ruched-lace-top",
-              "img": "https://cdn.newme.asia/wp-content/uploads/2025/05/NM-TOP-2025-00123-YEL-1.jpg",
+              "img": "https://assets.newme.asia/wp-content/uploads/2026/04/2207212166289b6c/NM-PRC-130-BLS-26-JAN-30251-YELLOW(1)-509x765.webp",
               "price": "₹799",
-              "note": "Out of stock when checked, MRP ₹1,299. Yellow ruched mesh, lace bust, thin straps, cropped; bright lime-leaning yellow, no floral sequins or criss-cross tie stated.",
+              "note": "Lime-leaning ruched mesh, lace bust, thin straps. MRP ₹1,299.",
               "group": "Yellow"
       },
       {
@@ -554,19 +559,19 @@
               "name": "Yellow Sequin Lace V-Neck Strap Top",
               "soldOut": true,
               "url": "https://www.luluandsky.com/yellow-sequin-lace-v-neck-strap-top.html",
-              "img": "https://www.luluandsky.com/pub/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/y/e/yellow-sequin-lace-v-neck-strap-top.jpg",
-              "price": "₹1,899",
-              "note": "Out of stock (Notify Me) when checked. Yellow sequin lace, sheer look, straps, cropped; deep V all-over sequins vs sheer nude mesh and ruched satin bust, no tie back stated.",
+              "img": "https://d1it09c4puycyh.cloudfront.net/catalog/product/P/E/PEND-988074260345_1375226.jpg",
+              "price": "₹405",
+              "note": "Yellow sequin lace, deep V, all-over sequins. No tie back.",
               "group": "Yellow"
       },
       {
               "brand": "Maeple",
               "name": "Evie Lace Top",
               "soldOut": true,
-              "url": "https://maeple.in/collections/tops",
-              "img": "",
+              "url": "https://maeple.in/products/evie-top?variant=53923649421606",
+              "img": "https://maeple.in/cdn/shop/files/IMG-1560.png?v=1789936870&width=832",
               "price": "₹1,890",
-              "note": "Site blocked by a certificate/privacy error, so direct product link, photo and stock could not be verified; search showed it sold out at ₹1,890 (was ₹2,295), yellow strapless ruched bust with sheer mesh peplum. Strapless/peplum, not thin criss-cross straps.",
+              "note": "Gathered bust, sheer peplum, strapless.",
               "group": "Yellow"
       },
       {
@@ -575,7 +580,25 @@
               "url": "https://us.princesspolly.com/products/stellah-top-yellow",
               "img": "https://us.princesspolly.com/cdn/shop/files/4-modelinfo-summer-us2_78464dce-f485-4156-8cbd-f8653e2650bd.jpg?v=1711596746&width=1800",
               "price": "US$29",
-              "note": "Page blocked by a certificate/privacy error; stock not verified, search price US$29 (was US$49). Yellow lace corset, thin straps; opaque lace, no sheer mesh/floral sequins/ruched satin bust verified. Foreign store.",
+              "note": "Opaque yellow lace corset, thin straps. US$29 (was US$49). Page blocked; stock unverified.",
+              "group": "Yellow"
+      },
+      {
+              "brand": "Burgundy Bae",
+              "name": "Halter Neck Lace Padded Top, Butter Yellow",
+              "url": "https://burgundybae.in/products/halter-neck-lace-in-built-padded-top",
+              "img": "https://cdn.shopify.com/s/files/1/0933/0003/1809/files/F4670BBC-1818-427B-95BC-A3D9568726DA.jpg?v=1781203400",
+              "price": "₹750",
+              "note": "Butter-yellow lace halter, padded. No sequins or sheer mesh body. Free size, in stock.",
+              "group": "Yellow"
+      },
+      {
+              "brand": "Jaded London",
+              "name": "Cylo Hand-Beaded Corset Top, Yellow",
+              "url": "https://jadedldn.com/products/cylo-hand-beaded-corset-top",
+              "img": "https://cdn.shopify.com/s/files/1/0022/9824/9267/files/21APRWWECCOM32561.jpg?v=1777454748",
+              "price": "£140",
+              "note": "Yellow hand-beaded corset. Structured and strapless, not sheer mesh. UK 4–16 in stock.",
               "group": "Yellow"
       }
     ];
@@ -587,7 +610,7 @@
         "url": "https://www.missmosa.in/collections/women-corset-tops/products/simone-green-corset-mesh-top",
         "img": "https://www.missmosa.in/cdn/shop/files/Simone_Corset_Top_in_Green_3.jpg?format=webp&v=1782294619&width=450",
         "price": "₹1,899",
-        "note": "The green original. Look for slim straps, a draped sweetheart neckline, floral texture and a pointed waist.",
+        "note": "Green original: slim straps, draped sweetheart, floral texture, pointed waist.",
         "group": "Reference"
       },
       {
@@ -596,7 +619,7 @@
         "url": "https://app.houseofcb.com/cadie-lemon-floral-print-cotton-lace-up-corset-top",
         "img": "https://d166chel5lrjm5.cloudfront.net/images/detailed/121/cadie-lemon-floral-print-cotton-lace-up-corset-top-front-view-2.jpg",
         "price": "£109",
-        "note": "Closest to Simone’s print. Pale lemon cotton with a small floral print, visible boning, thin straps and a curved hem. Adds lace trim at the bust and a lace-up back, with no drape. UK shop. Sizes XS–L+ were selectable.",
+        "note": "Closest print. Lemon ditsy cotton, boning, thin straps, curved hem. Adds lace and a lace-up back; no drape. XS–L+.",
         "group": "Yellow"
       },
       {
@@ -605,16 +628,17 @@
         "url": "https://app.houseofcb.com/lilibeth-lemon-ditsy-floral-gathered-bustier-top",
         "img": "https://d166chel5lrjm5.cloudfront.net/images/detailed/77/lilibeth-4f.jpg",
         "price": "£69",
-        "note": "Butter-pale ditsy floral, slim straps and a boned bodice. The bust is gathered with a centre tie, not draped, and the hem is straight. UK shop. Sizes XS–L+ were selectable.",
+        "note": "Butter ditsy floral, boned. Centre-tie bust, straight hem. XS–L+.",
         "group": "Yellow"
       },
       {
         "brand": "Lulu & Sky · AJIO",
         "name": "Yellow Regular Fit Corset",
         "url": "https://www.ajio.com/lulu-sky-woman-regular-fit-corset/p/700735545_yellow",
+        "slowDelivery": "2–4 weeks",
         "img": "https://assets.ajio.com/medias/sys_master/root/20241113/zDmQ/6733de31260f9c41e8d8988e/-1117Wx1400H-700735545-yellow-MODEL.jpg",
         "price": "₹2,116",
-        "note": "Closest Indian listing. Similar cups, fine straps and curved hem, with a small tie at the bust. Allow 2–4 weeks for import. Sizes unconfirmed.",
+        "note": "Closest Indian listing: similar cups and hem, small bust tie. Sizes unconfirmed.",
         "group": "Yellow"
       },
       {
@@ -623,7 +647,7 @@
         "url": "https://princesspolly.co.uk/products/luvan-lace-corset-top-yellow",
         "img": "https://princesspolly.co.uk/cdn/shop/files/1-modelinfo-cathlin-us2_b966863c-a454-41ba-9106-ea3e323c5a31.jpg?v=1700794453&width=1800",
         "price": "Check shop",
-        "note": "Lemon lace, narrow straps and a sweetheart neckline. A shallower dip at the waist. UK listing, stock unverified.",
+        "note": "Lemon lace, sweetheart, narrow straps. Shallower waist dip. UK; stock unverified.",
         "group": "Yellow"
       },
       {
@@ -632,7 +656,7 @@
         "url": "https://us.marsthelabel.com/products/the-lexi-corset-in-butter-yellow?variant=62791981400433",
         "img": "https://us.marsthelabel.com/cdn/shop/files/MarstheLabel_18.568142_7fbf8cff-d6ef-4d07-b755-a783009f823e.jpg?v=1781613288&width=400",
         "price": "Check shop",
-        "note": "Butter yellow with thin straps, defined cups, a curved hem and a lace-up back. A cleaner neckline. US listing.",
+        "note": "Butter yellow, defined cups, curved hem, lace-up back. Cleaner neckline. US.",
         "group": "Yellow"
       },
       {
@@ -641,7 +665,7 @@
         "url": "https://www.glowellevia.com/products/limone-lace-muse-top",
         "img": "https://www.glowellevia.com/cdn/shop/files/O1CN01j0D8ry2FEttRmJZjE__2208406698849-0-cib.jpg?v=1772266300&width=832",
         "price": "US$34.99",
-        "note": "Fine straps, shaped cups and a lace edge. The body is plainer and the waist sits straighter.",
+        "note": "Fine straps, shaped cups, lace edge. Plainer body, straighter waist.",
         "group": "Yellow"
       },
       {
@@ -650,7 +674,7 @@
         "url": "https://www.beginningboutique.com.au/products/gwen-yellow-lace-corset-top",
         "img": "https://www.beginningboutique.com.au/cdn/shop/files/Gwen-Yellow-Lace-Corset-Top_20250818_1.jpg?v=1758079437&width=1200",
         "price": "A$24",
-        "note": "Structured bust with open lace side panels. A shorter cut and wider straps. Limited stock.",
+        "note": "Open lace side panels. Shorter, wider straps. Limited stock.",
         "group": "Yellow"
       },
       {
@@ -659,7 +683,7 @@
         "url": "https://ychic.in/products/buttercream-zip-corset-top",
         "img": "https://ychic.in/cdn/shop/files/ych-corset-09-01-1IhLSMrGSxv8vzyK81i_Ty9NX12uPYwWp.png?v=1792238966&width=600",
         "price": "₹1,799",
-        "note": "Similar pointed waist and gathered cups. The contrasting white bust, wide straps and front zip stand out.",
+        "note": "Pointed waist, gathered cups. White bust, wide straps, front zip.",
         "group": "Yellow"
       },
       {
@@ -668,7 +692,7 @@
         "url": "https://littleboxindia.com/collections/smooth-like-butter/products/strapless-lace-corset-top-in-butter-yellow",
         "img": "https://littleboxindia.com/cdn/shop/files/20260721110233-TP14212_20_1_900x.jpg?v=1784821786&quality=70",
         "price": "₹899",
-        "note": "Textured lace and a folded neckline. Strapless with a flared hem. Only XL appeared available.",
+        "note": "Textured lace, folded neckline, strapless, flared hem. Only XL.",
         "group": "Yellow"
       },
       {
@@ -677,7 +701,7 @@
         "url": "https://www.urbanoutfitters.com/shop/edikted-jana-lacey-ruched-strap-corset",
         "img": "https://images.urbndata.com/is/image/UrbanOutfitters/112889118_079_m",
         "price": "Check shop",
-        "note": "Pale yellow with a fitted waist and floral scallops. Wider straps and a straighter neckline. Stock unverified.",
+        "note": "Pale yellow, floral scallops. Wider straps, straighter neck. Stock unverified.",
         "group": "Yellow"
       },
       {
@@ -686,7 +710,7 @@
         "url": "https://womencorset.com/product/lime-yellow-lace-bustier-for-women/",
         "img": "https://womencorset.com/wp-content/uploads/2025/04/10565535XC_14_f.jpg",
         "price": "₹7,755",
-        "note": "A brighter lime yellow. Underwired cups and floral lace with a shorter, hook-front body.",
+        "note": "Lime yellow, underwired, floral lace, hook front. Shorter.",
         "group": "Yellow"
       },
       {
@@ -696,7 +720,7 @@
         "url": "https://leaclothingco.com/products/yvette-yellow-corset-top-bow-detailed-white-shorts-copy",
         "img": "https://leaclothingco.com/cdn/shop/files/Yvette_Yellow_Corset_Top_Bow-Detailed_White_Shorts.jpg?v=1755763461&width=500",
         "price": "₹5,690",
-        "note": "Pointed waist, sweetheart neckline and frilled lace. Strapless. Sold out when checked.",
+        "note": "Pointed waist, sweetheart, frilled lace. Strapless.",
         "group": "Yellow"
       },
       {
@@ -705,7 +729,7 @@
         "url": "https://sagebymala.com/products/floriana-corset",
         "img": "https://cdn.shopify.com/s/files/1/0782/8088/4524/files/floriana-corset-top-3946071.jpg?v=1775690114&width=900",
         "price": "₹2,750",
-        "note": "Indian label. Soft yellow floral print on a pale base with a sculpted corset body. Strapless, with a lace-up back. Sizes XS–5XL were in stock.",
+        "note": "Soft yellow floral print, sculpted corset, lace-up back. Strapless. XS–5XL.",
         "group": "Yellow"
       },
       {
@@ -714,17 +738,17 @@
         "url": "https://dressydaiquiri.com/products/capri-top",
         "img": "https://cdn.shopify.com/s/files/1/0825/8617/3739/files/A20I2417_copy.jpg?v=1781599058&width=900",
         "price": "₹1,799",
-        "note": "Indian label. Butter-yellow corset with a yellow and green floral print, lace along the sweetheart neckline, thin adjustable straps and a button front. The flowers are bigger than Simone’s. Smocked back. XS–XL available. Opened in Chrome.",
+        "note": "Butter floral print, lace sweetheart, thin straps, button front. Bigger flowers. XS–XL.",
         "group": "Yellow"
       },
       {
         "brand": "Baise Gaba",
         "name": "Zuzi Corset Top",
-        "foreign": true,
+        "slowDelivery": "10–12 days to dispatch",
         "url": "https://www.baisegaba.com/products/zuzi-corset-bgeb27-t",
         "img": "https://cdn.shopify.com/s/files/1/0469/8996/7520/files/20230409-RVP_0910.jpg?v=1755073652&width=900",
         "price": "₹2,872",
-        "note": "Indian label. Yellow printed cotton corset with tie-up cord straps ending in small embroidered butterflies, and a floral border shaping the front. XXS, XS, L and 2XL in stock. Ships in 10–12 days.",
+        "note": "Yellow print, cord straps with embroidered butterflies, floral border. XXS, XS, L, 2XL.",
         "group": "Yellow"
       },
       {
@@ -733,7 +757,7 @@
         "url": "https://app.houseofcb.com/callie-lemon-rose-print-reversible-cotton-corset-top",
         "img": "https://d166chel5lrjm5.cloudfront.net/images/detailed/115/callie-11919-71.jpg",
         "price": "£69",
-        "note": "Pale lemon with a vintage rose print, a lace-up front, bow-tie straps and a pointed hem. Reversible to plain lemon. On sale from £99. XS–L+ listed.",
+        "note": "Lemon rose print, lace-up front, bow straps, pointed hem. Reversible. Was £99. XS–L+.",
         "group": "Yellow"
       },
       {
@@ -742,7 +766,7 @@
         "url": "https://princesspolly.co.uk/products/noria-lace-trim-corset-top-yellow",
         "img": "https://cdn.shopify.com/s/files/1/0971/8972/4442/files/0-modelinfo-crystal-us2_b968ac73-9736-4c0d-96c0-ad385af24d21.jpg?v=1797440812&width=900",
         "price": "£20",
-        "note": "Plain yellow cotton, no print. Simone’s shape: sweetheart neckline, boning, adjustable straps and a scooped hem, with lace trim. Only UK 8 and 14 left.",
+        "note": "Plain yellow cotton in Simone’s shape, lace trim. UK 8 and 14 only.",
         "group": "Yellow"
       },
       {
@@ -751,7 +775,7 @@
         "url": "https://princesspolly.co.uk/products/renaissance-satin-corset-top-lemon",
         "img": "https://cdn.shopify.com/s/files/1/0971/8972/4442/files/0-modelinfo-taneisha-us2_a5ddb7ad-74d7-4572-945e-6762dd81c22c.jpg?v=1797440380&width=900",
         "price": "£22.50",
-        "note": "Plain lemon satin, no print. Wired cups, lace trim, a panelled corset body and adjustable straps. UK 4–16 except 14.",
+        "note": "Plain lemon satin, wired cups, lace trim. UK 4–16 except 14.",
         "group": "Yellow"
       },
       {
@@ -760,7 +784,7 @@
         "url": "https://www.prettylittlething.us/product/woven-contrast-lace-detail-strappy-corset_plt97603",
         "img": "https://mediahub.prettylittlething.com/cnq2370_lemon_xl?qlt=70&w=768&ssz=true",
         "price": "US$62",
-        "note": "Plain lemon woven corset with lace at the neckline, double thin straps and a waist-length hem. No print. US size 10 showed 3 left; other sizes not checked.",
+        "note": "Plain lemon, lace neckline, double straps. Size 10: 3 left; others unchecked.",
         "group": "Yellow"
       },
       {
@@ -769,17 +793,17 @@
         "url": "https://www.prettylittlething.us/product/butter-lace-textured-scarf-detail-corset_plt19895",
         "img": "https://mediahub.prettylittlething.com/cnp8220_yellow_xl?qlt=70&w=768&ssz=true",
         "price": "US$18.60",
-        "note": "Textured butter-yellow lace with a scalloped neckline and a ruffle hem. Strapless, with a detachable scarf. On sale from US$62. Stock not checked.",
+        "note": "Butter textured lace, scalloped neck, ruffle hem, strapless, scarf. Was US$62.",
         "group": "Yellow"
       },
       {
         "brand": "Lulu & Sky",
         "name": "Floral Embroidered Strapless Corset",
-        "foreign": true,
+        "slowDelivery": "12–17 days",
         "url": "https://www.luluandsky.com/yellow-floral-embroidered-strapless-corset.html",
         "img": "https://d1it09c4puycyh.cloudfront.net/catalog/product/7/0/70176-YELLOW_1.jpg",
         "price": "₹1,355",
-        "note": "Cream covered in small pink, yellow and blue embroidered flowers, with a pointed hem. Close to Simone’s ditsy texture, but multicolour and strapless. S, M and L in stock.",
+        "note": "Cream with tiny multicolour embroidered flowers, pointed hem. Strapless. S–L.",
         "group": "More colours"
       },
       {
@@ -788,7 +812,7 @@
         "url": "https://littleboxindia.com/products/floral-spaghetti-strap-corset-top",
         "img": "https://cdn.shopify.com/s/files/1/0604/6957/5837/files/Floral_Spaghetti_Strap_Corset_Top.webp?v=1758010036&width=900",
         "price": "₹619",
-        "note": "Almost Simone’s exact cut and ditsy print, but in pale blue with green flowers. No yellow version. Only XS and XL were in stock.",
+        "note": "Simone’s cut and print in pale blue. XS and XL only.",
         "group": "More colours"
       },
       {
@@ -797,7 +821,7 @@
         "url": "https://us.ohpolly.com/products/cherith-lace-corset-top-in-butter-yellow",
         "img": "https://cdn.shopify.com/s/files/1/0588/5755/4081/files/oh-polly-cherith-lace-corset-top-in-butter-yellow_15501__ButterYellow_3.jpg?v=1781794888&width=900",
         "price": "US$75",
-        "note": "Butter-yellow lace over mesh with boning, adjustable straps, a soft scoop neckline and a lace-up back. Plain lace, no print. Back in stock: US 2–14 (0 sold out).",
+        "note": "Butter lace, boning, scoop neck, lace-up back. Plain. US 2–14.",
         "group": "Yellow"
       },
       {
@@ -807,7 +831,7 @@
         "url": "https://www.asos.com/us/free-people/free-people-duo-corset-cami-top-in-banana-cream-yellow/prd/207987404",
         "img": "https://images.asos-media.com/products/free-people-duo-corset-cami-top-in-banana-cream-yellow/207987404-1-bananacream",
         "price": "US$48",
-        "note": "Banana-cream corset cami with thin straps. Plain, no print. Every size sold out when checked.",
+        "note": "Plain banana-cream corset cami, thin straps.",
         "group": "Yellow"
       },
       {
@@ -817,7 +841,7 @@
         "url": "https://www.asos.com/asyou/asyou-broderie-corset-top-co-ord-in-yellow/prd/202859545",
         "img": "https://images.asos-media.com/products/asyou-broderie-corset-top-co-ord-in-yellow/202859545-1-yellow",
         "price": "£11",
-        "note": "Yellow broderie anglaise corset: textured eyelet cotton instead of a floral print. Marked down from £21.99. Every size sold out when checked.",
+        "note": "Yellow broderie eyelet corset, no print. Was £21.99.",
         "group": "Yellow"
       },
       {
@@ -826,7 +850,7 @@
               "url": "https://www.myntra.com/tops/kasya/kasya-women-floral-printed-cotton-corset-crop-top/34847425/buy",
               "img": "https://assets.myntassets.com/h_1440,q_75,w_1080/v1/assets/images/2025/JUNE/10/IKZ3EZ9G_d07a2f1d58154d2ebf32ac4940360c84.jpg",
               "price": "₹794",
-              "note": "Pale-yellow small ditsy floral, corset seams, curved cropped hem; MRP ₹3,560. Square neck, not cowl; wider tie straps, boning faint. In stock XS–XL when checked.",
+              "note": "Pale ditsy floral, curved hem. Square neck, wide tie straps. MRP ₹3,560. XS–XL.",
               "group": "Yellow"
       },
       {
@@ -835,7 +859,7 @@
               "url": "https://www.luluandsky.com/yellow-floral-cowl-neck-top.html",
               "img": "https://d1it09c4puycyh.cloudfront.net/920x1300/catalog/product/F/1/F1072-YELLOW_1.jpg",
               "price": "₹1,397",
-              "note": "Closest silhouette: yellow draped cowl neckline, thin spaghetti straps, cropped curved hem; MRP ₹3,989. Large brown floral, not ditsy; no visible boning. In stock XS–XL when checked.",
+              "note": "Closest shape: draped cowl, thin straps, curved hem. Big brown florals. MRP ₹3,989. XS–XL.",
               "group": "Yellow"
       },
       {
@@ -844,16 +868,16 @@
               "url": "https://www.luluandsky.com/yellow-floral-corset-top.html",
               "img": "https://d1it09c4puycyh.cloudfront.net/920x1300/catalog/product/R/1/R107514-YELLOW_1.jpeg",
               "price": "₹1,280",
-              "note": "Pale-yellow small floral, corset/boning, cropped; MRP ₹6,399, ₹1,280 in L and ₹2,240 in S/M when checked. Lace-up front, wide tie straps, square-ish neck, not cowl.",
+              "note": "Pale small floral, boned, lace-up front, wide straps. ₹1,280 (L), ₹2,240 (S/M).",
               "group": "Yellow"
       },
       {
               "brand": "Zara India",
               "name": "Floral Corsetry-Inspired Top, Light Yellow",
               "url": "https://www.zara.com/in/en/floral-corsetry-inspired-top-p04813368.html",
-              "img": "https://static.zara.cn/assets/public/6e5e/cd4e/79ef40f98116/50e74afe7ff8/04813368306-p/04813368306-p.jpg?ts=1783077114065&w=272",
+              "img": "https://static.zara.net/assets/public/9a2e/5ff2/6faa485c8d6c/f2cc2c251f03/04813368306-f1/04813368306-f1.jpg?ts=1782986700212",
               "price": "₹2,950",
-              "note": "Light yellow, sweetheart neckline, thin straps, seam detailing and floral appliqué. Appliqué, not ditsy print; front hook fastening. Sizes/stock not verified from the page read.",
+              "note": "Light yellow, sweetheart, floral appliqué, hook front. Stock unverified.",
               "group": "Yellow"
       },
       {
@@ -862,7 +886,7 @@
               "url": "https://newme.asia/product/yellow-floral-spaghetti-strap-crop-top",
               "img": "https://assets.newme.asia/wp-content/uploads/2024/05/30131845cc6c57be/NM-PRC-34-BLS-24-MAY-6004-YELLOW(1)-669x669.webp",
               "price": "₹399",
-              "note": "Yellow floral, spaghetti straps, cropped; MRP ₹879. No corset/boning or cowl neckline stated. Check sizes on the page.",
+              "note": "Yellow floral cami, cropped. No boning. MRP ₹879.",
               "group": "Yellow"
       },
       {
@@ -871,7 +895,7 @@
               "url": "https://newme.asia/product/multi-v-neck-floral-buttoned-top",
               "img": "https://assets.newme.asia/wp-content/uploads/2025/08/29121458a89f6d05/NM-PRC-132-BLS-25-AUG-24255-YELLOW(1)-649x975.webp",
               "price": "₹749",
-              "note": "Yellow floral, fitted corset style; MRP ₹1,599. V-neck buttoned front, not draped cowl or spaghetti straps. Check sizes on the page.",
+              "note": "Yellow floral corset style, buttoned V. MRP ₹1,599.",
               "group": "Yellow"
       },
       {
@@ -880,7 +904,7 @@
               "url": "https://littleboxindia.com/products/floral-peplum-vest-top-in-butter-yellow",
               "img": "https://littleboxindia.com/cdn/shop/files/20260721111409-2.jpg?v=1784821706&width=900",
               "price": "₹899",
-              "note": "Weak match kept: butter yellow, small floral embroidery, fitted waist. High-neck vest, no corset/boning, spaghetti straps or cowl; peplum, not cropped corset hem. In stock XS–XL when checked.",
+              "note": "Weak: butter vest, small embroidery, peplum. XS–XL.",
               "group": "Yellow"
       },
       {
@@ -889,16 +913,16 @@
               "url": "https://oyela.in/products/floral-print-tulip-hem-corset-top-oy2099-mustard-new2",
               "img": "https://oyela.in/cdn/shop/files/1_17.jpg?v=1776425078&width=900",
               "price": "₹699",
-              "note": "Borderline mustard, not pale yellow; MRP ₹1,399. Small floral, corset seaming, curved tulip hem; puff sleeves, button front, longer hem, no cowl. In stock S–XL when checked.",
+              "note": "Borderline mustard floral, puff sleeves, button front. MRP ₹1,399. S–XL.",
               "group": "Yellow"
       },
       {
               "brand": "Glitchez · Myntra",
               "name": "Floral Woven Shoulder Tie-Ups Corset Crop Top",
               "url": "https://www.myntra.com/tops/glitchez/glitchez-floral-woven-design-shoulder-tie-ups-corset-detail-fusion-crop-top/32753727/buy",
-              "img": "https://assets.myntassets.com/w_1080,q_75/h_1440/v1/assets/images/2025/NOVEMBER/11/S8V5i4e5_6a61dbd8e5a14a9fa4a35c9a5be0a3be.jpg",
+              "img": "https://assets.myntassets.com/assets/images/32753727/2025/5/23/6d3c3e1f-a7ba-431b-9bc6-077ca4246af01747975622829-glitchez-Women-Tops-7581747975622153-2.jpg",
               "price": "₹543",
-              "note": "Borderline mustard/gold brocade, not pale yellow ditsy print; MRP ₹1,699. Corset detail, tie straps, curved cropped hem; square neck, not cowl. In stock M/L/XL when checked.",
+              "note": "Borderline mustard brocade, tie straps, square neck. MRP ₹1,699. M–XL.",
               "group": "Yellow"
       },
       {
@@ -908,7 +932,7 @@
               "url": "https://www.luluandsky.com/yellow-floral-lace-trim-corset-top.html",
               "img": "https://d1it09c4puycyh.cloudfront.net/920x1300/catalog/product/L/J/LJPZ6849-YELLOW_1.jpeg",
               "price": "₹962",
-              "note": "Sold out (Notify Me) here when checked; MRP ₹7,400. One of the closest: pale-yellow ditsy floral, visible boning, thin spaghetti straps, lace trim, curved hem. Square neck, not cowl, and longer.",
+              "note": "One of the closest: pale ditsy floral, boning, thin straps, lace trim. Square neck, longer. MRP ₹7,400.",
               "group": "Yellow"
       },
       {
@@ -918,112 +942,88 @@
               "url": "https://www.ajio.com/lulu--sky-women-floral-print-square-neck-corset/p/703697735_yellow",
               "img": "https://d1it09c4puycyh.cloudfront.net/920x1300/catalog/product/L/J/LJPZ6849-YELLOW_1.jpeg",
               "price": "₹2,294",
-              "note": "Same top as the sold-out Lulu & Sky one. AJIO blocked re-checking with an Access Denied page, so stock is unverified here; earlier it showed S/M/L with Add to Bag. MRP ₹7,400.",
+              "note": "Same top as the Lulu & Sky one. AJIO blocked re-check; had S–L earlier. MRP ₹7,400.",
               "group": "Yellow"
+      },
+      {
+              "brand": "Nothing But Style",
+              "name": "Yellow Mesh Underwired Corset Crop Top",
+              "soldOut": true,
+              "url": "https://nothingbutstyle.com/products/pastel-yellow-mesh-underwired-corset-crop-top",
+              "img": "https://cdn.shopify.com/s/files/1/0885/9153/2298/files/untitled-1_2.jpg?v=1742418855",
+              "price": "£16",
+              "note": "Pastel-yellow mesh, underwired corset. Plain, no floral print. Sold out.",
+              "group": "Yellow"
+      },
+      {
+              "brand": "Love Triangle · ASOS",
+              "name": "Lace-Up Corset Top in Yellow",
+              "url": "https://www.asos.com/us/love-triangle/love-triangle-lace-up-corset-top-in-yellow/prd/205821417",
+              "img": "https://images.asos-media.com/products/love-triangle-geschnurtes-korsett-oberteil-in-gelb/205821417-3?$n_640w$&wid=513&fit=constrain",
+              "price": "Check shop",
+              "note": "Yellow lace-up corset. ASOS timed out; price/stock unverified.",
+              "group": "Yellow"
+      },
+      {
+              "brand": "House of CB",
+              "name": "Cadie Cream Floral Corset Top",
+              "url": "https://app.houseofcb.com/cadie-cream-floral-cotton-corset-top",
+              "img": "https://d166chel5lrjm5.cloudfront.net/images/thumbnails/115/960/1440/cadie-11012b-1a.jpg",
+              "price": "Check shop",
+              "note": "Cream, not yellow. Same Cadie cut as the lemon one; price/stock unverified.",
+              "group": "More colours"
       }
     ];
 
     const extraLinks = {
-      "Pista": [
-        [
-          "Isabella · Australian store",
-          "https://www.beginningboutique.com.au/products/isabella-yellow-sequin-strapless-top"
-        ],
-        [
-          "Eira · Edikted direct",
-          "https://edikted.com/products/s14754_yellow"
-        ],
-        [
-          "ASOS · Sample Sale",
-          "https://www.asossamplesale.com/collections/tops/products/asos-design-co-ord-ruched-bust-halter-top-in-yellow-lace"
-        ],
-        [
-          "BRINNS · Myntra",
-          "https://www.myntra.com/tops/brinns/brinns-mustard-yellow-sequin-embellished-top/18746788/buy"
-        ],
-        [
-          "BRINNS · AJIO",
-          "https://www.ajio.com/brinns-women-embellished-fitted-top/p/467079686_mustard"
-        ],
-        [
-          "Taya · ASOS Australia",
-          "https://www.asos.com/au/supre/supre-taya-textured-top-in-sunlight-yellow/prd/210649837"
-        ],
-        [
-          "Burgundy Bae · Butter Yellow",
-          "https://burgundybae.in/products/halter-neck-lace-in-built-padded-top"
-        ],
-        [
-          "SHEIN · Ruched halter",
-          "https://us.shein.com/Ruched-Bust-Lace-Halter-Tie-Backless-Slim-Fit-Cami-Top---Yellow-p-564694944.html"
-        ],
-        [
-          "Jaded London · Cylo beaded yellow corset, £140 (bot check, couldn’t open)",
-          "https://jadedldn.com/products/cylo-hand-beaded-corset-top"
-        ],
-        [
-          "PrettyLittleThing · Floral textured corset, butter yellow sold out",
-          "https://www.prettylittlething.us/product/floral-textured-boned-corset_plt00578"
-        ],
-        [
-          "Amazon India · SHENHE sequin mesh cami search (Amazon blocked)",
-          "https://www.amazon.in/s?k=SHENHE+yellow+floral+sequin+mesh+cami"
-        ]
-      ],
-      "Simone": [
-        [
-          "Oh Polly · Cherith, sold out",
-          "https://us.ohpolly.com/products/cherith-lace-corset-top-in-butter-yellow"
-        ],
-        [
-          "Nothing But Style · Underwired mesh",
-          "https://nothingbutstyle.com/products/pastel-yellow-mesh-underwired-corset-crop-top"
-        ],
-        [
-          "SR Store · Check lime swatch",
-          "https://srstore.in/collections/tops-on-sale/products/spaghetti-strap-boning-corset-lace-top?variant=45079859626063"
-        ],
-        [
-          "SR Store · Ruched cami",
-          "https://srstore.in/products/lace-trim-ruched-mesh-corset-cami-top"
-        ],
-        [
-          "Liyokki · Yellow lace",
-          "https://liyokki.com/products/yellow-lacey-corset-with-straps"
-        ],
-        [
-          "Miss Mosa · All corsets (no yellow Simone)",
-          "https://www.missmosa.in/collections/women-corset-tops"
-        ],
-        [
-          "Showpo · Julietha yellow floral, removed from Showpo",
-          "https://www.showpo.com/us/julietha-floral-basque-corset-crop-top-in-yellow-floral.html"
-        ],
-        [
-          "House of CB · Cadie in cream floral",
-          "https://app.houseofcb.com/cadie-cream-floral-cotton-corset-top"
-        ],
-        [
-          "Pernia’s Pop-Up · Baise Gaba Zuzi, sold out here",
-          "https://www.perniaspopupshop.com/baise-gaba-yellow-cotton-moss-printed-embroidered-corset-top-baga052330.html"
-        ],
-        [
-          "Princess Polly · Stellah plain yellow corset, £18",
-          "https://princesspolly.co.uk/products/stellah-top-yellow"
-        ],
-        [
-          "ASOS · ASYOU yellow broderie corset (certificate error)",
-          "https://www.asos.com/asyou/asyou-broderie-corset-top-co-ord-in-yellow/prd/202859545"
-        ],
-        [
-          "ASOS · Free People Duo corset cami, banana cream (not opened)",
-          "https://www.asos.com/us/free-people/free-people-duo-corset-cami-top-in-banana-cream-yellow/prd/207987404"
-        ],
-        [
-          "ASOS · Love Triangle lace-up yellow corset (not opened)",
-          "https://www.asos.com/us/love-triangle/love-triangle-lace-up-corset-top-in-yellow/prd/205821417"
-        ]
-      ]
+          "Pista": [
+                [
+                      "Isabella · AU store",
+                      "https://www.beginningboutique.com.au/products/isabella-yellow-sequin-strapless-top"
+                ],
+                [
+                      "Eira · Edikted direct",
+                      "https://edikted.com/products/s14754_yellow"
+                ],
+                [
+                      "ASOS ruched halter · Sample Sale",
+                      "https://www.asossamplesale.com/collections/tops/products/asos-design-co-ord-ruched-bust-halter-top-in-yellow-lace"
+                ],
+                [
+                      "BRINNS · Myntra",
+                      "https://www.myntra.com/tops/brinns/brinns-mustard-yellow-sequin-embellished-top/18746788/buy"
+                ],
+                [
+                      "BRINNS · AJIO",
+                      "https://www.ajio.com/brinns-women-embellished-fitted-top/p/467079686_mustard"
+                ],
+                [
+                      "Taya · ASOS AU",
+                      "https://www.asos.com/au/supre/supre-taya-textured-top-in-sunlight-yellow/prd/210649837"
+                ],
+                [
+                      "SHEIN · Ruched halter",
+                      "https://us.shein.com/Ruched-Bust-Lace-Halter-Tie-Backless-Slim-Fit-Cami-Top---Yellow-p-564694944.html"
+                ],
+                [
+                      "PLT · Floral corset, butter sold out",
+                      "https://www.prettylittlething.us/product/floral-textured-boned-corset_plt00578"
+                ],
+                [
+                      "Amazon IN · SHENHE search (blocked)",
+                      "https://www.amazon.in/s?k=SHENHE+yellow+floral+sequin+mesh+cami"
+                ]
+          ],
+          "Simone": [
+                [
+                      "Miss Mosa · All corsets",
+                      "https://www.missmosa.in/collections/women-corset-tops"
+                ],
+                [
+                      "Stellah · Princess Polly UK £18",
+                      "https://princesspolly.co.uk/products/stellah-top-yellow"
+                ]
+          ]
     };
 
     const gallery = document.querySelector('#gallery');
@@ -1057,7 +1057,7 @@
         const slowMatch = product.slowDelivery || (/ships in (\d+)[–-](\d+) days/i.exec(product.note) || [])[0];
         if (slowMatch) { card.dataset.slow = 'true'; card.querySelector('.photo').dataset.slowLabel = 'Slow · ' + slowMatch.replace(/^ships in /i, ''); }
         const tag = card.querySelector('.tag');
-        tag.textContent = product.group === 'More colours' ? ref + ' · Other colour' : ref;
+        tag.textContent = product.group === 'More colours' ? 'Other colour' : '';
         card.classList.toggle('source', product.group === 'Reference');
         card.querySelector('.brand').textContent = product.brand;
         card.querySelector('.price').textContent = product.price;
@@ -1074,11 +1074,17 @@
       }
       const extra = document.createElement('div');
       extra.className = 'extras';
-      extra.innerHTML = '<strong>More links for ' + ref + '</strong><p>Alternate shops and leads with unverified photos or stock.</p>';
+      extra.innerHTML = '<strong>Alternate shops</strong>';
       for (const [label, url] of extraLinks[ref]) {
         const link = document.createElement('a');
         link.href = url;
         if (label.includes('sold out')) link.dataset.sold = 'true';
+        if (['asos.com', 'asossamplesale.com', 'beginningboutique.com.au', 'edikted.com',
+             'houseofcb.com', 'jadedldn.com', 'nothingbutstyle.com', 'ohpolly.com',
+             'prettylittlething.us', 'princesspolly.co.uk', 'shein.com', 'showpo.com']
+            .some(domain => link.hostname === domain || link.hostname.endsWith('.' + domain))) {
+          link.dataset.foreign = 'true';
+        }
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.textContent = label + ' ↗';
