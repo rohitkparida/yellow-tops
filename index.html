@@ -186,6 +186,7 @@
       </select>
       <label><input type="checkbox" id="sold">Show sold out</label>
       <label><input type="checkbox" id="foreign">Show overseas</label>
+      <label><input type="checkbox" id="green">Show green</label>
       <span id="count" role="status"></span>
     </nav>
     <div id="gallery"></div>
@@ -1054,6 +1055,7 @@
         if (product.soldOut) card.dataset.sold = 'true';
         const foreignPrice = /[$£]|A\$/.test(product.price) || (product.price === 'Check shop' && !/\.in\//.test(product.url));
         if (product.foreign || foreignPrice) card.dataset.foreign = 'true';
+        if (product.group === 'Reference' || /\b(mint|green|lime)\b/i.test(product.note)) card.dataset.green = 'true';
         const slowMatch = product.slowDelivery || (/ships in (\d+)[–-](\d+) days/i.exec(product.note) || [])[0];
         if (slowMatch) { card.dataset.slow = 'true'; card.querySelector('.photo').dataset.slowLabel = 'Slow · ' + slowMatch.replace(/^ships in /i, ''); }
         const tag = card.querySelector('.tag');
@@ -1097,13 +1099,14 @@
     const colour = document.querySelector('#colour');
     const sold = document.querySelector('#sold');
     const foreign = document.querySelector('#foreign');
-    colour.onchange = sold.onchange = foreign.onchange = () => filterBy(document.querySelector('button[aria-pressed="true"]'));
+    const green = document.querySelector('#green');
+    colour.onchange = sold.onchange = foreign.onchange = green.onchange = () => filterBy(document.querySelector('button[aria-pressed="true"]'));
     function filterBy(selected) {
       for (const button of buttons) button.setAttribute('aria-pressed', button === selected);
       for (const section of gallery.children) {
-        for (const card of section.querySelectorAll('a:not(.source)')) {
+        for (const card of section.querySelectorAll('.grid > a, .extras a')) {
           const wrongColour = card.dataset.group && colour.value && card.dataset.group !== colour.value;
-          card.hidden = Boolean(wrongColour || (card.dataset.sold && !sold.checked) || (card.dataset.foreign && !foreign.checked));
+          card.hidden = Boolean(wrongColour || (card.dataset.sold && !sold.checked) || (card.dataset.foreign && !foreign.checked) || (card.dataset.green && !green.checked));
         }
         section.hidden = Boolean(selected.dataset.ref) && selected.dataset.ref !== section.dataset.ref;
       }
