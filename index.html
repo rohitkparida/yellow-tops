@@ -175,9 +175,10 @@
     <nav aria-label="Filter tops">
       <h1>Yellow tops</h1>
       <div class="controls">
-        <button aria-pressed="true">Both</button>
+        <button aria-pressed="true">All</button>
         <button data-ref="Pista" aria-pressed="false"><img alt="">Pista</button>
         <button data-ref="Simone" aria-pressed="false"><img alt="">Simone</button>
+        <button data-ref="Haldi" aria-pressed="false">Haldi</button>
       </div>
       <select aria-label="Filter by colour" id="colour">
         <option value="">All colours</option>
@@ -976,6 +977,8 @@
       }
     ];
 
+    const haldi = [];
+
     const extraLinks = {
           "Pista": [
                 [
@@ -1024,7 +1027,8 @@
                       "Stellah · Princess Polly UK £18",
                       "https://princesspolly.co.uk/products/stellah-top-yellow"
                 ]
-          ]
+          ],
+          "Haldi": []
     };
 
     const gallery = document.querySelector('#gallery');
@@ -1032,21 +1036,24 @@
     const buttons = document.querySelectorAll('nav .controls button');
     const count = document.querySelector('#count');
 
-    for (const [ref, products] of Object.entries({ Pista: pista, Simone: simone })) {
+    for (const [ref, products] of Object.entries({ Pista: pista, Simone: simone, Haldi: haldi })) {
       const section = document.createElement('section');
       section.className = 'reference';
       section.dataset.ref = ref;
       section.id = ref.toLowerCase();
       const title = document.createElement('h2');
-      title.textContent = ref === 'Pista' ? 'Nef’s Pista' : 'Miss Mosa Simone';
+      title.textContent = ref === 'Pista' ? 'Nef’s Pista' : ref === 'Simone' ? 'Miss Mosa Simone' : 'Haldi';
       const hint = document.createElement('p');
       hint.textContent = ref === 'Pista'
         ? 'Gathered bust · sheer floral waist · sequin detail'
-        : 'Draped cups · fine straps · pointed corset hem';
+        : ref === 'Simone'
+          ? 'Draped cups · fine straps · pointed corset hem'
+          : 'Inspired by both · festive yellow';
       const grid = document.createElement('div');
       grid.className = 'grid';
       section.append(title, hint, grid);
-      document.querySelector('button[data-ref="' + ref + '"] img').src = products[0].img;
+      const refImg = document.querySelector('button[data-ref="' + ref + '"] img');
+      if (refImg && products[0]) refImg.src = products[0].img;
 
       for (const product of products) {
         const card = template.content.firstElementChild.cloneNode(true);
